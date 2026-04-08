@@ -6,7 +6,7 @@ assets = []
 
 @app.route('/')
 def home():
-    return  "Asset Management System - Version V1"
+    return "Asset System - Version V2"
 
 @app.route('/add', methods=['POST'])
 def add_asset():
@@ -15,14 +15,14 @@ def add_asset():
     return {"message": "Asset Added"}
 
 @app.route('/view')
-def view():
+def view_assets():
     return jsonify(assets)
 
 @app.route('/delete/<int:id>', methods=['DELETE'])
 def delete(id):
     if id < len(assets):
         assets.pop(id)
-        return {"message": "Deleted"}
-    return {"message": "Not Found"}
+        return {"message": "Deleted Successfully"}
+    return {"message": "Asset Not Found"}
 
-app.run(host="0.0.0.0", port=5000)
+app.run(debug=True)
