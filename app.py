@@ -6,7 +6,7 @@ assets = []
 
 @app.route('/')
 def home():
-    return "Asset Management System Running"
+    return  "Asset Management System - Version V1"
 
 @app.route('/add', methods=['POST'])
 def add_asset():
